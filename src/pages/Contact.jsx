@@ -48,7 +48,7 @@ const Contact = () => {
   return (
     <>
       <PageHeader eyebrow="Contact" title="Let's build something">
-        {profile.availability}, starting after I graduate in December 2026. Email is the fastest way to reach me, and
+        I finished my MS in Computer Science at USC in December 2026 and am {profile.availability[0].toLowerCase() + profile.availability.slice(1)}. Email is the fastest way to reach me, and
         the form below lands straight in my inbox.
       </PageHeader>
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import profile from '../data/profile.json';
-import { Container, ExternalIcon, GitHubIcon, NextPage, PageHeader, Reveal, Tag } from '../components/ui';
+import ProjectCard from '../components/ProjectCard';
+import { Container, ExternalIcon, GitHubIcon, NextPage, PageHeader, Reveal, SectionTitle, Tag } from '../components/ui';
 
 const statusStyles = {
   'In progress': 'border-amber-300/50 bg-amber-950/60 text-amber-200',
@@ -119,7 +120,9 @@ const JourneyCard = ({ project, index }) => {
 };
 
 const Projects = () => {
-  const journey = [...profile.projects].sort((a, b) => a.step - b.step);
+  // Projects with a step are timeline stops; the rest (coursework, hackathons) sit in a grid below
+  const journey = profile.projects.filter((p) => p.step).sort((a, b) => a.step - b.step);
+  const more = profile.projects.filter((p) => !p.step);
   const railRef = useJourneyProgress();
 
   return (
@@ -172,6 +175,21 @@ const Projects = () => {
           })}
         </ol>
       </Container>
+
+      {more.length > 0 && (
+        <Container className="mt-24 max-w-6xl">
+          <Reveal>
+            <SectionTitle eyebrow="Also built" title="Coursework & hackathons" />
+          </Reveal>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {more.map((p, i) => (
+              <Reveal key={p.title} delay={(i % 3) * 100}>
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      )}
 
       <NextPage to="/contact" label="Let's talk" hint="Hiring, collaborating, or just curious about something here." />
     </>

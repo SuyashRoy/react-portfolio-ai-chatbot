@@ -9,21 +9,70 @@ const suggestions = ['What is he working on now?', 'Top projects?', 'Skills', 'E
 
 const list = (items) => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
+// Distinctive names for each project, so common words ("market", "mental") don't pick one by accident.
+// A project's full title always matches too.
+const projectAliases = {
+  'Spoiler Shield': ['spoiler'],
+  CareerAgent: ['career agent', 'career-agent'],
+  'NetConnect AI': ['netconnect', 'net connect'],
+  'Broadband Market Scanner': ['market scanner'],
+  'Mental Health Signal Detector': ['mental health signal', 'signal detector', 'mental health project', 'mental-health project'],
+  'AI-Powered Portfolio': ['this site', 'this website', 'this portfolio'],
+  InstaCam: ['instacam'],
+  'Market Demographics: FCC Data Prep': ['fcc data', 'data prep', 'market demographics'],
+  'HotpotQA Hallucination Mitigation': ['hotpot'],
+  'Always-on AI Assistant': ['always-on', 'always on', 'telegram'],
+  'Multi-Agent Movie RAG': ['movie rag', 'multi-agent movie'],
+  'MCP Tool-Using Agent': ['mcp tool', 'tool-using agent', 'tool using agent'],
+  NavAI: ['navai', 'low vision', 'low-vision'],
+  'Garbage Image Classification': ['garbage'],
+};
+
+const findProject = (m) =>
+  profile.projects.find((p) => [p.title.toLowerCase(), ...(projectAliases[p.title] || [])].some((name) => m.includes(name)));
+
+const describeProject = (p, m) => {
+  if (/\b(tech|technolog(y|ies)|stack|tools?|frameworks?|languages?|libraries|built (with|in|on|using)|written in)\b|\bwhat does .+ (use|run on)\b|\buses?\s*\?/.test(m)) {
+    return `${p.title} uses ${list(p.tech)}.`;
+  }
+  const links = [p.live && `Live: ${p.live}`, p.github && `Code: ${p.github}`].filter(Boolean).join(' · ');
+  return `${p.title} (${p.dates}, ${p.role}): ${p.summary} ${p.highlights.join(' ')}${links ? ` ${links}` : ''}`;
+};
+
 // Used when the backend is unreachable; answers straight from profile.json
 const generateBotResponse = (userMessage) => {
   const m = userMessage.toLowerCase();
   const [brasa, research, bain, highradius] = profile.experience;
   const [usc, kiit] = profile.education;
   const featured = profile.projects.filter((p) => p.featured);
+  const byTitle = (title) => profile.projects.find((p) => p.title === title);
 
+  // Specific projects first, so "What tech does Spoiler Shield use?" isn't answered with the skills list
+  const project = findProject(m);
+  if (project) return describeProject(project, m);
+
+  if (/capstone/.test(m)) {
+    const masters = profile.projects.find((p) => /capstone/i.test(p.role));
+    const undergrad = byTitle('InstaCam');
+    return `His master's capstone was ${masters.title} (${masters.dates}), built for USC's CSCI 599 (Agentic AI): ${masters.oneLiner} As an undergrad at ${kiit.short}, his capstone was ${undergrad.title}, ${undergrad.summary[0].toLowerCase()}${undergrad.summary.slice(1)}`;
+  }
+  if (/(undergrad|bachelor|b\.?tech|kiit)/.test(m)) {
+    return `He did his undergrad at ${kiit.school} in ${kiit.location}: a ${kiit.degree} (${kiit.dates}) with a ${kiit.gpa} GPA. Afterwards he earned a ${usc.degree} at the ${usc.school}.`;
+  }
+  if (/\bgpa\b|grade/.test(m)) {
+    return `His GPA was ${usc.gpa} for his ${usc.degree} at the ${usc.school}, and ${kiit.gpa} for his ${kiit.degree} at ${kiit.short}.`;
+  }
+  if (/graduat/.test(m)) {
+    return `Yes. He graduated from the ${usc.school} with a ${usc.degree} in ${usc.dates.split(' – ')[1]}, with a ${usc.gpa} GPA.`;
+  }
   if (/(\bnow\b|current|brasa|working on)/.test(m)) {
     return `Suyash is currently the ${brasa.role} at ${brasa.company}: ${brasa.summary} He's also a ${research.role} at USC. ${research.summary}`;
   }
   if (/(skill|tech|stack|language|tool)/.test(m)) {
     return profile.skills.map((s) => `${s.group}: ${list(s.items)}.`).join(' ');
   }
-  if (/(education|degree|usc|kiit|gpa|study|course|graduat)/.test(m)) {
-    return `He's pursuing an ${usc.degree} at ${usc.school} (${usc.dates}, GPA ${usc.gpa}), with coursework including ${list(usc.courses.slice(0, 4).map((c) => c.name))}. Before that he earned a ${kiit.degree} from ${kiit.school} with a ${kiit.gpa} GPA.`;
+  if (/(education|degree|master|usc|study|course|college|universit)/.test(m)) {
+    return `He completed a ${usc.degree} at the ${usc.school} (${usc.dates}, GPA ${usc.gpa}), with coursework including ${list(usc.courses.slice(0, 4).map((c) => c.name))}. Before that he earned a ${kiit.degree} from ${kiit.school} with a ${kiit.gpa} GPA.`;
   }
   if (/(bain|consult)/.test(m)) {
     return `At ${bain.company} (${bain.dates}) he was an ${bain.role}. ${bain.highlights.slice(0, 2).join(' ')}`;
@@ -37,8 +86,6 @@ const generateBotResponse = (userMessage) => {
   if (/project/.test(m)) {
     return `Highlights include ${featured.map((p) => `${p.title}: ${p.summary}`).join(' ')} There are ${profile.projects.length} projects on the Projects page.`;
   }
-  const project = profile.projects.find((p) => m.includes(p.title.toLowerCase().split(' ')[0]));
-  if (project) return `${project.title} (${project.dates}): ${project.summary} ${project.highlights.join(' ')}`;
   if (/(contact|email|reach|hire|linkedin)/.test(m)) {
     return `You can email Suyash at ${profile.links.email}, find him on LinkedIn, or use the contact form on this site. He's ${profile.availability[0].toLowerCase()}${profile.availability.slice(1)}.`;
   }
@@ -98,7 +145,7 @@ const Chatbot = () => {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end md:bottom-6 md:right-6">
       {isOpen && (
-        <div className="glass mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:w-96">
+        <div className="glass glass-panel mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:w-96">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div className="flex items-center gap-3">
               <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-xl" />

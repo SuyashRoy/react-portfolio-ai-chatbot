@@ -3,24 +3,24 @@
   "headline": "AI/ML Engineer",
   "tagline": "I build retrieval systems, LLM agents and data pipelines that hold up in production.",
   "location": "Los Angeles, CA",
-  "status": "MS CS @ USC · Graduating Dec 2026",
+  "status": "MS CS @ USC · Graduated Dec 2026",
   "availability": "Open to full-time AI/ML roles",
   "resume": "/Suyash_Roy_Resume.pdf",
   "links": {
     "email": "suyashroy4@gmail.com",
-    "linkedin": "https://linkedin.com/in/suyash-roy-8ab1461ba/",
+    "linkedin": "https://www.linkedin.com/in/suyash-roy",
     "github": "https://github.com/SuyashRoy",
     "website": "https://suyashroy.me"
   },
   "stats": [
-    { "value": "3.71", "label": "MS GPA at USC" },
+    { "value": "3.75", "label": "MS GPA at USC" },
     { "value": "4+ yrs", "label": "Building in industry" },
-    { "value": "100K+", "label": "Documents through LLM pipelines" },
-    { "value": "6M+", "label": "Households modeled" }
+    { "value": "100K+", "label": "SharePoint files ingested" },
+    { "value": "100M+", "label": "Households modeled" }
   ],
   "about": [
-    "I'm a Computer Science graduate student at the University of Southern California, focused on machine learning, retrieval and agentic LLM systems. I like the full path from messy data to a deployed tool someone relies on every day.",
-    "Right now I lead a two-person team at Brasa Capital Management building BrasaSuite, a set of AI applications used by the firm's investment professionals, and I research hallucination attribution in medical vision-language models at USC.",
+    "I finished my MS in Computer Science at the University of Southern California in December 2026, focused on machine learning, retrieval and agentic LLM systems. I like the full path from messy data to a deployed tool someone relies on every day.",
+    "Right now I lead a two-person team at Brasa Capital Management building BrasaSuite, a five-app internal AI platform used daily by the firm's 25–30 person investment team, and I research hallucination attribution in medical vision-language models at USC.",
     "Before USC I spent three years at Bain Capability Network building ML and geospatial models for telecom and private-equity cases, and I started out writing Java and React at HighRadius."
   ],
   "focus": [
@@ -31,8 +31,11 @@
   "skills": [
     { "group": "Languages", "items": ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C++"] },
     { "group": "Machine Learning", "items": ["PyTorch", "TensorFlow", "Hugging Face", "Scikit-learn", "XGBoost", "LoRA / PEFT", "Vision-Language Models", "NLP"] },
-    { "group": "Retrieval & Agents", "items": ["RAG", "FAISS", "BGE Embeddings", "LangGraph", "MCP", "Ranking & Personalization", "Model Evaluation"] },
-    { "group": "Data & Infra", "items": ["PostgreSQL", "PostGIS", "MongoDB", "Redis", "Pandas", "Docker", "AWS", "Vercel", "SLURM", "CI/CD"] },
+    {
+      "group": "Retrieval & Agents",
+      "items": ["RAG", "FAISS", "BGE Embeddings", "LangGraph", "MCP", "Ranking & Personalization", "Model Evaluation", "LangChain", "LLM-as-judge", "RAGAS", "LangSmith", "vLLM", "NVIDIA NIM"]
+    },
+    { "group": "Data & Infra", "items": ["PostgreSQL", "PostGIS", "MongoDB", "Redis", "Pandas", "Docker", "AWS", "Vercel", "SLURM", "CI/CD", "Firestore", "Google Cloud Run", "GitHub Actions", "Microsoft Graph"] },
     { "group": "Web", "items": ["React", "Next.js", "Node.js", "Express", "FastAPI", "Drizzle ORM", "Spring"] }
   ],
   "education": [
@@ -40,12 +43,13 @@
       "school": "University of Southern California",
       "short": "USC",
       "degree": "Master of Science in Computer Science",
-      "dates": "Jan 2025 – Dec 2026 (expected)",
-      "gpa": "3.71 / 4.0",
+      "dates": "Jan 2025 – Dec 2026",
+      "gpa": "3.75 / 4",
       "location": "Los Angeles, CA",
       "image": "/USC-EG-GC-Campus-3@2x.jpg",
-      "summary": "Graduate coursework centered on machine learning, deep learning, NLP and information retrieval, alongside research on hallucinations in medical vision-language models.",
+      "summary": "Graduate coursework centered on machine learning, deep learning, NLP, information retrieval and agentic AI, alongside research on hallucinations in medical vision-language models.",
       "courses": [
+        { "code": "CSCI 599", "name": "Agentic AI" },
         { "code": "CSCI 566", "name": "Deep Learning and Its Applications" },
         { "code": "CSCI 585", "name": "Database Systems" },
         { "code": "CSCI 544", "name": "Applied Natural Language Processing" },
@@ -70,7 +74,10 @@
         { "code": "", "name": "Database Management" },
         { "code": "", "name": "Operating Systems" },
         { "code": "", "name": "Computer Networks" },
-        { "code": "", "name": "Machine Learning" }
+        { "code": "", "name": "Machine Learning" },
+        { "code": "", "name": "Software Engineering" },
+        { "code": "", "name": "Data Analytics" },
+        { "code": "", "name": "Probability" }
       ]
     }
   ],
@@ -81,14 +88,15 @@
       "location": "Los Angeles, CA",
       "dates": "Jun 2026 – Present",
       "current": true,
-      "summary": "Leading a 2-person team building BrasaSuite: four AI-enabled applications used by 20–25 investment professionals.",
+      "summary": "Leading a 2-person team building BrasaSuite, a 5-app internal AI platform used daily by the firm's 25–30 person investment team.",
       "highlights": [
-        "Own delivery end to end, from data exploration to production deployment, iterating directly with daily users.",
-        "Deployed a human-in-the-loop LLM document pipeline that ingested 100K+ SharePoint files and now processes ~6K per week into structured PostgreSQL/PostGIS data for investment analysis.",
-        "Designed schemas for versioned investment metrics and geospatial analytics; own monitoring, code review, go-live testing and on-call for production tools.",
-        "Built a OneNote MCP server, scraper and dashboard that give nontechnical users self-serve data discovery, secured with Microsoft Entra ID."
+        "Own product strategy, architecture, deployment, reliability and on-call for all five apps: Pipeline, CRM, Portfolio, Research and Skills.",
+        "Engineered Microsoft Graph mailbox and SharePoint pipelines that ingested 100K+ files and now process 500–1,000 a day (about 6K a week) into Neon PostgreSQL/PostGIS, secured with Microsoft Entra ID, OAuth 2.0 and role-based access.",
+        "Built a human-in-the-loop extraction pipeline on Claude Haiku and Sonnet that captures 90%+ of deal fields at about $0.08 per document, with the model mix chosen on a 50-deal calibration set.",
+        "Built a firm-wide OneNote MCP connector and Claude Skills for deal documents; ship through GitHub Actions CI/CD with pytest, and own monitoring and go-live testing.",
+        "Built an automated scraper and dashboard that give colleagues self-serve access to internal data."
       ],
-      "tech": ["LLMs", "MCP", "Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Drizzle ORM", "Entra ID"]
+      "tech": ["Claude", "MCP", "Microsoft Graph", "Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Drizzle ORM", "Entra ID", "GitHub Actions", "Vercel"]
     },
     {
       "role": "Research Assistant",
@@ -98,11 +106,12 @@
       "current": true,
       "summary": "Researching where hallucinations in medical vision-language models come from in radiology report generation.",
       "highlights": [
-        "Fine-tuned CXR-LLaVA with LoRA in PyTorch on 10K image–report pairs and ran batch inference over 5,924 test images on USC's SLURM GPU cluster with zero errors.",
+        "Fine-tuned CXR-LLaVA with LoRA in PyTorch on 10K MIMIC/ReXGradient image–report pairs and ran batch inference over 5,924 test images on USC's SLURM GPU cluster with zero errors.",
         "Built a claim-level evaluation framework that attributes hallucinations across 5 evidence sources using RadGraph extraction and token likelihoods.",
-        "Synthesized 50+ papers into a source-based hallucination taxonomy."
+        "Synthesized 50+ papers into a source-based hallucination taxonomy.",
+        "Manually annotated 600 model-generated medical claims against reference evidence."
       ],
-      "tech": ["PyTorch", "LoRA", "Vision-Language Models", "RadGraph", "SLURM"]
+      "tech": ["PyTorch", "LoRA", "Vision-Language Models", "RadGraph", "SLURM", "vLLM"]
     },
     {
       "role": "Associate",
@@ -112,12 +121,13 @@
       "logo": "/Bain&Company.png",
       "summary": "Built ML and geospatial models behind telecom strategy and private-equity due-diligence cases.",
       "highlights": [
-        "Deployed Random Forest and XGBoost regression models on geospatial and census data covering 6M+ households, cutting RMSE by 18% to predict high-IRR deployment markets.",
-        "Created 'LTS', a broadband subscriber churn-propensity score used across 5+ market-expansion and acquisition cases.",
-        "Built churn-prediction feature pipelines across 10+ global cases and Python batch pipelines over 6M+ telecom records, optimizing memory and runtime.",
+        "Deployed Random Forest and XGBoost regression models on geospatial, census and mobility data across 100M+ US households, cutting RMSE by 18% in predicting high-IRR deployment markets.",
+        "Created 'LTS', a broadband subscriber churn-propensity score used across 5+ market-expansion and acquisition cases; it informed 3–5 private equity broadband acquisitions.",
+        "Led commercial and operational due diligence for 5+ private equity investments, and built a network cost-transformation tool for a Malaysian telco that identified RM 75M in savings (7.5% of AOP).",
+        "Built Python batch-processing pipelines for large-scale geospatial computation, scoring state by state to keep memory use and runtime in check, plus churn-prediction feature pipelines.",
         "Modeled geospatial demand with spatial joins over 5K+ telecom towers and 100K+ mobility data points."
       ],
-      "tech": ["Python", "XGBoost", "Random Forest", "GeoPandas", "Spatial Joins", "Alteryx"]
+      "tech": ["Python", "XGBoost", "Random Forest", "GeoPandas", "Spatial Joins", "Alteryx", "PostGIS", "ArcGIS Pro", "Tableau"]
     },
     {
       "role": "Full Stack Developer Intern, CFO Tech",
@@ -127,10 +137,10 @@
       "logo": "/HighRadius",
       "summary": "Built backend services and UI for enterprise SaaS finance workflows.",
       "highlights": [
-        "Developed REST APIs with Java Spring/Hibernate and ReactJS components for enterprise SaaS workflows.",
-        "Served as peer tester and authored a root-cause-analysis (RCA) checklist adopted by the team."
+        "Developed RESTful APIs and Java backend services with Spring/Hibernate, plus ReactJS components, supporting 3+ enterprise financial workflows in an MVC architecture.",
+        "Served as peer tester and wrote a root-cause-analysis (RCA) checklist that ensured zero-defect work."
       ],
-      "tech": ["Java", "Spring", "Hibernate", "React", "REST APIs"]
+      "tech": ["Java", "Spring", "Hibernate", "React", "REST APIs", "Redux", "JUnit"]
     }
   ],
   "projects": [
@@ -155,6 +165,30 @@
         "src": "/images/projects/career-agent.webp",
         "alt": "A winding mountain road seen from above",
         "credit": { "photographer": "Kotryna Juskaite", "profile": "https://unsplash.com/@kotrynajuskaite", "source": "https://unsplash.com/photos/an-aerial-view-of-a-winding-road-in-the-mountains-rOTX65lw7-E", "license": "Unsplash License" }
+      }
+    },
+    {
+      "title": "Spoiler Shield",
+      "role": "Solo · Agentic AI capstone",
+      "dates": "Nov – Dec 2026",
+      "status": "Live",
+      "category": "ai",
+      "featured": true,
+      "hue": 45,
+      "summary": "A LangGraph agent that answers questions about The Office, Friends and Succession using only the episodes you've watched, cites the episode behind each fact, and asks before revealing anything later. Built as the capstone for USC's CSCI 599 (Agentic AI).",
+      "highlights": [
+        "Cut the spoiler leak rate to 1%, from 58% for a naive RAG baseline, on a 60-question evaluation, with 82% answer accuracy and 100% valid citations.",
+        "Enforces the spoiler boundary in code rather than in the prompt, with iterative retrieval, a groundedness check, long-term memory and human approval before any reveal."
+      ],
+      "tech": ["LangGraph", "FastAPI", "Firestore", "Cloud Run", "NVIDIA NIM", "LangSmith", "Python"],
+      "github": "https://github.com/SuyashRoy/spoiler-shield",
+      "live": "https://spoiler-shield-wjcizbmyra-uw.a.run.app",
+      "step": 9,
+      "oneLiner": "Ask about a show without spoilers: an agent that only knows the episodes you've watched.",
+      "image": {
+        "src": "/images/projects/spoiler-shield.webp",
+        "alt": "Rows of empty red and black cinema seats in a dark theater",
+        "credit": { "photographer": "qui nguyen", "profile": "https://unsplash.com/@quinguyen", "source": "https://unsplash.com/photos/empty-cinema-seats-in-dark-theater-1QOAMXcpGBs", "license": "Unsplash License" }
       }
     },
     {
@@ -190,7 +224,7 @@
       "hue": 160,
       "summary": "A hyperlocal fiber-deployment forecasting platform that maps provider coverage and predicts future fiber builds at the census-block level.",
       "highlights": [
-        "Reproducible Python, PostGIS and GeoPandas pipeline integrating FCC and Census data across 200+ broadband providers.",
+        "Reproducible Python, PostGIS and GeoPandas pipeline integrating FCC and Census data across 200+ broadband providers and 1M+ census blocks in 5 states.",
         "XGBoost forecasts with temporal cross-validation, served through FastAPI + Redis to a React/Mapbox GL analytics dashboard."
       ],
       "tech": ["XGBoost", "PostGIS", "GeoPandas", "FastAPI", "Redis", "React", "Mapbox GL"],
@@ -252,7 +286,7 @@
     {
       "title": "InstaCam",
       "role": "Team Member",
-      "dates": "Jan – Mar 2022",
+      "dates": "Jan – May 2022",
       "status": "Completed",
       "category": "web",
       "hue": 300,
@@ -312,6 +346,80 @@
         "alt": "Wooden library card catalog drawers",
         "credit": { "photographer": "Erol Ahmed", "profile": "https://unsplash.com/@erol", "source": "https://unsplash.com/photos/close-up-photography-of-brown-wooden-card-catalog-Y3KEBQlB1Zk", "license": "Unsplash License" }
       }
+    },
+    {
+      "title": "Always-on AI Assistant",
+      "role": "Coursework · USC CSCI 599",
+      "dates": "Fall 2026",
+      "status": "Completed",
+      "category": "ai",
+      "hue": 120,
+      "summary": "A Telegram assistant on Cloud Run that routes requests between NVIDIA Nemotron in the cloud and Gemma on a local Ollama over Tailscale. Built as coursework for USC's CSCI 599 (Agentic AI).",
+      "highlights": [
+        "A 48-hour run had 15 planned restarts, no crashes, and every scheduled job ran exactly once.",
+        "Email sending is gated behind a human approval code and a recipient allowlist, with Secret Manager, a least-privilege service account, a non-root container and 195 automated tests."
+      ],
+      "tech": ["Hermes Agent", "NVIDIA Nemotron", "Gemma", "Ollama", "Tailscale", "Cloud Run", "MCP"],
+      "oneLiner": "A Telegram assistant that routes between a cloud model and a local one."
+    },
+    {
+      "title": "Multi-Agent Movie RAG",
+      "role": "Coursework · USC CSCI 599",
+      "dates": "Fall 2026",
+      "status": "Completed",
+      "category": "ai",
+      "hue": 10,
+      "summary": "A LangGraph supervisor with three specialist agents (Chroma retrieval, SQL, and web search over a remote MCP server) that streams cited answers about movies over SSE. Built as coursework for USC's CSCI 599 (Agentic AI).",
+      "highlights": [
+        "Routing between Claude Haiku and GPT-5 cut cost per query by more than half at equal RAGAS faithfulness, over 21.8K chunks.",
+        "Sends aggregate \"how many\" questions to the SQL agent after finding top-k retrieval can't count; cross-provider fallback, deployed with Docker on Cloud Run."
+      ],
+      "tech": ["LangGraph", "Chroma", "SQL", "MCP", "Claude Haiku", "GPT-5", "RAGAS", "Docker", "Cloud Run"],
+      "oneLiner": "A supervisor and three specialist agents answering movie questions with citations."
+    },
+    {
+      "title": "MCP Tool-Using Agent",
+      "role": "Coursework · USC CSCI 599",
+      "dates": "Fall 2026",
+      "status": "Completed",
+      "category": "ai",
+      "hue": 220,
+      "summary": "A LangGraph ReAct agent behind FastAPI on Cloud Run that uses 20 tools from three MCP servers (filesystem, Tavily and fetch) with per-session memory. Built as coursework for USC's CSCI 599 (Agentic AI).",
+      "highlights": [
+        "Isolated each server's failures and verified them with fault-injection tests and a 12-request smoke test, including a sandbox refusal.",
+        "The full build cost about $1.11 in model tokens."
+      ],
+      "tech": ["LangGraph", "MCP", "langchain-mcp-adapters", "FastAPI", "Cloud Run", "Tavily"],
+      "oneLiner": "A ReAct agent wired to 20 tools across three MCP servers."
+    },
+    {
+      "title": "NavAI",
+      "role": "Team · Hackathon",
+      "dates": "Aug 2025",
+      "status": "Completed",
+      "category": "ai",
+      "hue": 90,
+      "summary": "A low-vision navigation assistant built by a team at a hackathon: a vision-model classifier that calls out objects in a user's path to help people with low vision walk safely.",
+      "highlights": [
+        "Uses the phone's camera, microphone and GPS to act as a real-time conversational guide to the user's surroundings."
+      ],
+      "tech": ["Computer Vision", "TypeScript", "Supabase"],
+      "github": "https://github.com/SuyashRoy/NavAI",
+      "oneLiner": "Calls out objects in your path to help people with low vision walk safely."
+    },
+    {
+      "title": "Garbage Image Classification",
+      "role": "Coursework · USC DSCI 552",
+      "dates": "May – Jul 2025",
+      "status": "Completed",
+      "category": "ai",
+      "hue": 145,
+      "summary": "Image classifiers, including ResNet, that sort garbage images. Built as coursework for USC's DSCI 552 (Machine Learning for Data Science).",
+      "highlights": [
+        "Trained ResNet and other image classifiers, classified test images, visualized the results and analyzed model performance."
+      ],
+      "tech": ["ResNet", "CNNs", "Image Classification"],
+      "oneLiner": "ResNet and other classifiers that sort garbage images."
     }
   ],
   "interests": "Suyash is an avid reader (his favourite novel is 'The Count of Monte Cristo' by Alexandre Dumas), loves movies and TV, keeps up with pop culture, follows most major sports and supports Manchester United."
