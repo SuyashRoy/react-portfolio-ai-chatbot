@@ -48,7 +48,7 @@ const Navbar = () => {
       <div
         className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-2 pl-4 transition-all duration-500 ${
           scrolled || isMenuOpen
-            ? 'glass border-line shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]'
+            ? 'glass glass-panel border-line shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]'
             : 'border-transparent'
         }`}
       >
