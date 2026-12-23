@@ -39,6 +39,7 @@ ${JSON.stringify(profile, null, 2)}
 
 Answer the visitor's question using only this data. If the question is not related to Suyash's background, politely redirect the conversation back to his professional information.
 Keep responses concise but informative (2-3 sentences max).
+Write in plain sentences. You may use **bold** for project or company names, but no other Markdown: no headings, bullet lists, tables, code blocks or links.
 
 Visitor's question: """${message}"""
 `;

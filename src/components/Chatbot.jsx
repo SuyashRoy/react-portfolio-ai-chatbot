@@ -7,6 +7,16 @@ const CHAT_TIMEOUT_MS = 10000;
 
 const suggestions = ['What is he working on now?', 'Top projects?', 'Skills', 'Education'];
 
+// Gemini may wrap names in **bold**; render that as <strong> without parsing HTML.
+// Like Markdown, the bold text can't start or end with a space, so "a ** b ** c" stays literal.
+const BOLD = /(\*\*[^*\s](?:[^*\n]*[^*\s])?\*\*)/;
+const renderBold = (text) =>
+  text.split(new RegExp(BOLD.source, 'g')).map((part, i) =>
+    new RegExp(`^${BOLD.source}$`).test(part)
+      ? <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>
+      : part
+  );
+
 const list = (items) => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
 // Distinctive names for each project, so common words ("market", "mental") don't pick one by accident.
@@ -177,7 +187,7 @@ const Chatbot = () => {
                       : 'rounded-bl-md border border-line bg-surface text-fg'
                   }`}
                 >
-                  {msg.text}
+                  {msg.sender === 'bot' ? renderBold(msg.text) : msg.text}
                 </p>
               </div>
             ))}
