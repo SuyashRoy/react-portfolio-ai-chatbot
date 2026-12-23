@@ -103,7 +103,7 @@ const Navbar = () => {
       </div>
 
       {isMenuOpen && (
-        <div className="glass mx-auto mt-2 max-w-6xl rounded-3xl p-2 shadow-2xl lg:hidden">
+        <div className="glass glass-panel mx-auto mt-2 max-w-6xl rounded-3xl p-2 shadow-2xl lg:hidden">
           {navItems.map((item) => (
             <NavLink
               key={item.path}

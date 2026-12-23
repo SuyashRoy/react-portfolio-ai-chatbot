@@ -32,7 +32,7 @@ const findProject = (m) =>
   profile.projects.find((p) => [p.title.toLowerCase(), ...(projectAliases[p.title] || [])].some((name) => m.includes(name)));
 
 const describeProject = (p, m) => {
-  if (/(tech|stack|built with|use|language|tool)/.test(m)) {
+  if (/\b(tech|technolog(y|ies)|stack|tools?|frameworks?|languages?|libraries|built (with|in|on|using)|written in)\b|\bwhat does .+ (use|run on)\b|\buses?\s*\?/.test(m)) {
     return `${p.title} uses ${list(p.tech)}.`;
   }
   const links = [p.live && `Live: ${p.live}`, p.github && `Code: ${p.github}`].filter(Boolean).join(' · ');
@@ -145,7 +145,7 @@ const Chatbot = () => {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end md:bottom-6 md:right-6">
       {isOpen && (
-        <div className="glass mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:w-96">
+        <div className="glass glass-panel mb-3 flex h-[min(34rem,calc(100svh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:w-96">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div className="flex items-center gap-3">
               <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-xl" />

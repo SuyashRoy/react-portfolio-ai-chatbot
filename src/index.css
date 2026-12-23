@@ -117,8 +117,14 @@
   .glass {
     background: var(--surface);
     border: 1px solid var(--line);
-    backdrop-filter: blur(14px) saturate(140%);
+    /* Prefixed first: the build keeps only the last of the pair, so the standard one must come second */
     -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Near-opaque glass for overlays that sit on top of page text (chat panel, mobile menu) */
+  .glass-panel {
+    background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
   }
 
   /* Card whose border lights up toward the cursor (see useSpotlight) */

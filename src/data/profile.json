@@ -175,7 +175,7 @@
       "category": "ai",
       "featured": true,
       "hue": 45,
-      "summary": "A LangGraph agent that answers questions about The Office, Friends and Succession using only the episodes you've watched, cites the episode behind each fact, and asks before revealing anything later. Built as my capstone for USC's CSCI 599 (Agentic AI).",
+      "summary": "A LangGraph agent that answers questions about The Office, Friends and Succession using only the episodes you've watched, cites the episode behind each fact, and asks before revealing anything later. Built as the capstone for USC's CSCI 599 (Agentic AI).",
       "highlights": [
         "Cut the spoiler leak rate to 1%, from 58% for a naive RAG baseline, on a 60-question evaluation, with 82% answer accuracy and 100% valid citations.",
         "Enforces the spoiler boundary in code rather than in the prompt, with iterative retrieval, a groundedness check, long-term memory and human approval before any reveal."
@@ -399,7 +399,7 @@
       "status": "Completed",
       "category": "ai",
       "hue": 90,
-      "summary": "A low-vision navigation assistant built with my team at a hackathon: a vision-model classifier that calls out objects in a user's path to help people with low vision walk safely.",
+      "summary": "A low-vision navigation assistant built by a team at a hackathon: a vision-model classifier that calls out objects in a user's path to help people with low vision walk safely.",
       "highlights": [
         "Uses the phone's camera, microphone and GPS to act as a real-time conversational guide to the user's surroundings."
       ],
